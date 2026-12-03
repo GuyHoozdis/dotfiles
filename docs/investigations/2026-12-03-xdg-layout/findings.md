@@ -38,9 +38,11 @@ Not candidates:
 
 ## Still needed, independent of XDG
 
-- Stop linking `~/.local/share` wholesale into the repository. uv's Python
-  installs and tools and other tool data are being written into the working
-  tree ([current layout, problem 1](current-layout.md#problems)).
+- Done 2026-12-03: `~/.local/share` is now a real directory. Only the
+  repository-owned `copilot`, `install`, `python` and `rlwrap` are linked into
+  it, and the tool data (`claude`, `uv`, `man`, `bash-completion`,
+  `game_of_life`) was moved out of the working tree
+  ([current layout, problem 1](current-layout.md#problems)).
 - Remove the leftover `~/.config/bash/login.debug`.
 - #12: make `BASH_CONFIG_DIR` configurable, keeping `~/.local/etc/bashrc.d` as
   the default. An XDG-first lookup is no longer a goal.
