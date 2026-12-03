@@ -12,6 +12,7 @@
 - [0010: iTerm2-owned agent notifications and completion bells](0010-iterm-owned-agent-notifications.md)
 - [0011: Separate agent attention events from status coalescing](0011-separate-agent-attention-from-status-coalescing.md)
 - [0012: Keep the `~/.local` prefix layout; adopt XDG only selectively](0012-no-full-xdg-layout.md)
+- [0013: Do not adopt a dotfile link manager](0013-no-link-manager.md)
 
 Unresolved choices remain in the
 [investigation](../../investigations/2026-11-10-shell-initialization/open-questions.md).
