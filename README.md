@@ -3,10 +3,12 @@
 [Documentation and investigations](docs/README.md)
 
 Work in-progress:
-- Implement [XDG Base Directory Specification][xdg-base-dir-spec].
-- Investigate using `stow` to [manage configuration][stow-dotfiles] files under `$HOME`.
-- Decide how to handle the fact that OSX terminals are login terminals by default.
 - Reconsider sourcing .local version of bash files after the standard (to allow local overrides)
+
+Decided (see [decisions](docs/design/decisions/README.md)):
+- Login vs. interactive Bash startup: `~/.bash_profile` sources `~/.bashrc` (0007).
+- No full [XDG Base Directory][xdg-base-dir-spec] layout; adopt it only selectively (0012).
+- No link manager such as [`stow`][stow-dotfiles]; links stay hand-maintained (0013).
 
 
 ## Goals
