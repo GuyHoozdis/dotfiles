@@ -8,7 +8,7 @@ Work in-progress:
 Decided (see [decisions](docs/design/decisions/README.md)):
 - Login vs. interactive Bash startup: `~/.bash_profile` sources `~/.bashrc` (0007).
 - No full [XDG Base Directory][xdg-base-dir-spec] layout; adopt it only selectively (0012).
-- No link manager such as [`stow`][stow-dotfiles]; links stay hand-maintained (0013).
+- No [`stow`][stow-dotfiles] (0013). Other link managers, such as [Dotbot][dotbot], are still open.
 
 
 ## Goals
