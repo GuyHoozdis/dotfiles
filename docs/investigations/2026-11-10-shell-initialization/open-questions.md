@@ -33,7 +33,7 @@ and completed in `investigate-shell-initialization`.
 | D4 | Does "factory reset" mean managed config only, or also packages, application data, and OS preferences? | These have different ownership and reversibility guarantees |
 | D5 | Should container/image deployments copy config, symlink to a retained checkout, or support both? | Determines update behavior and image size/lifetime expectations |
 | D6 | Does a link manager provide enough benefit to justify its dependency? | Stow remains an option, not a requirement or rejection |
-| D7 | Which applications actually support XDG destinations, environment overrides, or only legacy paths? | Prevents a layout migration that applications do not read |
+| D7 | Narrowed by [decision 0012](../../design/decisions/0012-no-full-xdg-layout.md): there will be no full XDG migration. What remains is which applications read an XDG location natively *and* would remove a file from `~` by doing so. | Candidates are in the [XDG findings](../2026-12-03-xdg-layout/findings.md); low priority |
 | D8 | Should local overrides run after shared config, and how should untracked overrides survive reinstall/reset? | Existing order is local-before-shared; changing it affects behavior |
 | D9 | Should automation run locally on each target, centrally over SSH, or support both? | Distinguishes a small local installer from Ansible/Fabric orchestration |
 | D10 | Is package/OS provisioning part of the same selected workflow, and what bootstrap dependencies are acceptable for minimal targets? | Determines whether Ansible/Chef adds enough value over a link-focused tool |

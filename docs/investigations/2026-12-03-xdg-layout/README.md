@@ -5,6 +5,8 @@ replaced by an XDG Base Directory layout?
 
 - [Current layout and observed problems](current-layout.md)
 - [What an XDG migration would involve, and its tradeoffs](xdg-tradeoffs.md)
+- [Findings and selective-adoption candidates](findings.md)
+- [Decision 0012](../../design/decisions/0012-no-full-xdg-layout.md)
 
 Related:
 
@@ -17,13 +19,18 @@ Related:
   which applications actually support XDG destinations.
 - [Option A, evolve the existing symlink workflow](../2026-11-10-shell-initialization/options.md)
 
-Status: exploratory, observed on the primary macOS workstation on 2026-12-03.
-No ticket, decision or layout change has been approved.
+Status: concluded 2026-12-03. A full XDG layout was rejected; an application's
+XDG location is adopted only where the application reads it natively and doing
+so removes a file from `~`
+([decision 0012](../../design/decisions/0012-no-full-xdg-layout.md)). This is
+low priority.
 
 ## Summary
 
-The most urgent problem is not XDG itself. `~/.local/share` is symlinked
-wholesale into the repository, so tools that write to `XDG_DATA_HOME` (uv's
-Python installs and tools, for example) write into the working tree. Fix that
-independently, then migrate gradually: Bash modules first (#12), then git, then
-other applications that read `~/.config` natively.
+A full migration needs one link per application, and several applications would
+find relocated configuration only through environment variables that
+GUI-launched applications never see. Same behavior at every entry point
+outweighs a tidier layout. Separately, `~/.local/share` is symlinked wholesale
+into the repository, so tools that write to `XDG_DATA_HOME` (uv's Python
+installs and tools, for example) write into the working tree. That still needs
+fixing, independent of XDG. See [findings](findings.md).

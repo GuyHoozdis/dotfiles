@@ -22,7 +22,7 @@ shell configuration.
 |------------|-----------------|----------------|
 | Startup correctness | Predictable PATH and working interactive configuration in login and non-login Bash | Can be fixed without changing repository layout or choosing an installer |
 | Portable configuration | Equivalent intended behavior on macOS and Unix-like targets | OS-specific commands and unsupported tools still require explicit adapters; initial Linux distributions and Bash versions are undecided |
-| XDG migration | Separate configuration, data, state, and cache appropriately | Application support determines destinations; renaming `etc/` alone is not XDG adoption |
+| XDG migration | Rejected as a full migration by [decision 0012](../../design/decisions/0012-no-full-xdg-layout.md); selective, low-priority adoption only | Only where an application reads XDG natively and doing so removes a file from `~`; no configuration that relies on environment variables |
 | Selective deployment | Explicit small selections for containers/SSH and fuller selections for workstations | Exact profile/component names and dependency policy are undecided |
 | Reversible installation | Install, uninstall, reinstall, and reset with predictable ownership | Reset must distinguish managed configuration, packages, application state, and whole-machine changes |
 | Lightweight provisioning | A small base; tools such as nmap and Wireshark are opt-in | Installing configuration must not implicitly upgrade unrelated packages |
@@ -91,6 +91,9 @@ shell PATH. Runner-supplied command environments should retain their explicit
 priority under decision 0003.
 
 ## XDG interpretation
+
+> Superseded: [decision 0012](../../design/decisions/0012-no-full-xdg-layout.md)
+> rejects a full XDG layout. The table below is kept for history.
 
 Proposed destination categories, using conventional XDG defaults:
 

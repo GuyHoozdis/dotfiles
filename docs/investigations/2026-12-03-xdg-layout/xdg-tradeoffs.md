@@ -1,5 +1,10 @@
 # What an XDG migration would involve, and its tradeoffs
 
+> Outcome: a full migration was rejected in
+> [decision 0012](../../design/decisions/0012-no-full-xdg-layout.md). This page
+> records the analysis as it stood before that decision; the current plan is in
+> [findings](findings.md).
+
 Not verified application by application. Confirm each application's actual
 lookup rules before approving a migration (open question D7).
 
@@ -54,7 +59,7 @@ Other required work:
 - **Migration cost:** links on every machine, test updates, and per-application
   verification.
 
-## Suggested sequence
+## Suggested sequence (superseded by [findings](findings.md))
 
 1. Stop linking `~/.local/share` wholesale. Link only owned subdirectories and
    remove the tool data from the working tree. This is useful even without XDG.
