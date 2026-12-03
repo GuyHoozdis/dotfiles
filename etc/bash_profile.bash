@@ -58,7 +58,6 @@
 # Files with the extension .local are not committed to the repo and will be sourced
 # immediately before the file of the same name without the .local extention.
 
-    # !!!: Change this to be configurable.
     BASH_CONFIG_DIR="$HOME/.local/etc/bashrc.d"
     if [[ -d $BASH_CONFIG_DIR ]]; then
         for filename in exports; do
