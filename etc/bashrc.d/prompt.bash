@@ -240,6 +240,12 @@
     #
     export PROMPT_COMMAND="set_prompt; _iterm2_set_repo_label"
 
+    # iTerm2 shell integration (marks, current directory, command status).  It
+    # appends its hooks to PROMPT_COMMAND, so it must load after the line above
+    # or the export would clobber them.  The script skips itself in non-interactive
+    # shells and on dumb/linux terminals, and loads only once per shell.
+    test -e "${HOME}/.iterm2_shell_integration.bash" && source "${HOME}/.iterm2_shell_integration.bash"
+
     unset RED
     unset GREEN
     unset YELLOW
