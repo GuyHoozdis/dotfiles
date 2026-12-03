@@ -50,7 +50,8 @@ Observed on the primary macOS workstation, 2026-12-03.
    look there, so every other application still needs its own symlink in
    `$HOME`.
 3. **Drift:**
-   - `~/.vimrc` is a real file, not a link to `etc/vimrc`.
+   - (Not drift.) `~/.vimrc` is a real file, not a link: `etc/vimrc` says to
+     copy it to `~/.vimrc` and adapt it per machine.
    - `~/.config/git/ignore` contains `**/.claude/settings.local.json`, but git
      ignores that file because `core.excludesFile = ~/.gitignore` takes
      precedence. The rule never applies.

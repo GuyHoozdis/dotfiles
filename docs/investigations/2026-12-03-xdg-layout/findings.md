@@ -24,7 +24,7 @@ Versions were observed on the primary workstation, 2026-12-03.
 | Application | Removes from `~` | Native XDG | Notes |
 |-------------|------------------|------------|-------|
 | git 2.52 | `.gitconfig`, `.gitignore` | yes: `~/.config/git/config`, `~/.config/git/ignore` | Also requires dropping `core.excludesFile`, which currently shadows the orphaned `~/.config/git/ignore` rule |
-| Vim 9.1 (patches 1-1752, `/usr/bin/vim`) | `.vimrc` | yes since 9.1.0327: `~/.config/vim/vimrc`, used only when `~/.vimrc` and `~/.vim/vimrc` are absent (confirmed by `vim --version`) | `~/.vimrc` has drifted from `etc/vimrc`; reconcile it first |
+| Vim 9.1 (patches 1-1752, `/usr/bin/vim`) | `.vimrc` | yes since 9.1.0327: `~/.config/vim/vimrc`, used only when `~/.vimrc` and `~/.vim/vimrc` are absent (confirmed by `vim --version`) | Weak candidate: `etc/vimrc` is a template, copied and adapted per machine, so moving the copy to `~/.config/vim/vimrc` only relocates a local file |
 
 Not candidates:
 

@@ -19,7 +19,7 @@ the link targets change. Renaming `etc/` alone is not XDG adoption
 | Bash entrypoints | `~/.bash_profile`, `~/.bashrc` | Unchanged; Bash has no XDG support, so they remain as small entry files |
 | Bash modules | `~/.local/etc/bashrc.d` (hardcoded) | `${XDG_CONFIG_HOME:-~/.config}/bash/bashrc.d`, with a fallback to the old path (#12) |
 | git | `~/.gitconfig`, `~/.gitignore` + `core.excludesFile` | `~/.config/git/config` and `~/.config/git/ignore`, read natively |
-| Vim | `~/.vimrc` (drifted) | `~/.config/vim/` (Vim 9.1 and later) |
+| Vim | `~/.vimrc` (a per-machine copy of `etc/vimrc`) | `~/.config/vim/` (Vim 9.1 and later) |
 | pip, gh, uv, iTerm2 | mixed | `~/.config/<app>`, read natively (iTerm2 already there) |
 | IPython | `~/.ipython` | needs `IPYTHONDIR` |
 | readline | `~/.inputrc` | needs `INPUTRC` |
