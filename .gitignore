@@ -28,6 +28,7 @@ venvs/
 
 # Machine-specific backups (pre-install originals, temporary snapshots).
 # Never committed; only the README that explains the directory is tracked.
+# Future direction: docs/investigations/2026-12-03-system-state-capture/
 #######################################################################
 /var/backup/*
 !/var/backup/README.md
