@@ -24,3 +24,10 @@ share/virtualenvs/
 share/NuGet/
 venvs/
 
+
+
+# Machine-specific backups (pre-install originals, temporary snapshots).
+# Never committed; only the README that explains the directory is tracked.
+#######################################################################
+/var/backup/*
+!/var/backup/README.md
